@@ -1,0 +1,36 @@
+/* Velvet Marquee style reminder: neo-noir editorial cinema lounge; graphite, marquee amber, burgundy, tactile texture. */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+@custom-variant dark (&:is(.dark *));
+@theme inline { --font-display: 'Space Grotesk', sans-serif; --font-sans: 'DM Sans', sans-serif; --color-background: #08090b; --color-foreground: #f8f2e7; --color-border: rgba(255,255,255,.12); }
+:root { font-family: 'DM Sans', sans-serif; color: #f8f2e7; background: #08090b; font-synthesis: none; text-rendering: optimizeLegibility; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; background: #08090b; }
+button, a, input { font: inherit; }
+button:not(:disabled), a[href] { cursor: pointer; }
+.font-display { font-family: 'Space Grotesk', sans-serif; }
+body::before { content: ''; pointer-events: none; position: fixed; inset: 0; z-index: 60; opacity: .035; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E"); mix-blend-mode: screen; }
+::selection { color: #15100a; background: #f4b942; }
+.seat { aspect-ratio: 1.15; border-radius: 5px 5px 2px 2px; font-size: 10px; font-weight: 700; transition: transform .16s cubic-bezier(.23,1,.32,1), background-color .16s, color .16s, box-shadow .16s; }
+.seat:active { transform: scale(.94); }
+.seat-available { color: #c9dfca; background: #315b37; border: 1px solid #4b8052; }
+.seat-available:hover { transform: translateY(-2px); background: #3f7447; box-shadow: 0 7px 16px rgba(55,120,67,.25); }
+.seat-selected { color: #18120b; background: #f4b942; border: 1px solid #ffe093; box-shadow: 0 0 16px rgba(244,185,66,.32); }
+.seat-booked { color: #e3a8a3; background: #743835; border: 1px solid #9b514b; cursor: not-allowed; opacity: .85; }
+.legend { display: inline-block; width: 10px; height: 10px; border-radius: 3px; }
+.ticket-card { position: relative; }
+.marquee-rule { position: relative; border-top: 1px solid rgba(244,185,66,.55); }
+.marquee-rule::after { content: ''; position: absolute; right: 0; top: -2px; width: 34px; height: 3px; background: #f4b942; }
+.poster-field { position: relative; isolation: isolate; }
+.poster-field::before { content: ''; position: absolute; inset: 8% 4% auto auto; width: 42%; height: 280px; z-index: -1; background: radial-gradient(circle, rgba(244,185,66,.18), transparent 68%); filter: blur(2px); }
+.poster-field::after { content: ''; position: absolute; inset: 0; z-index: -2; opacity: .42; background: linear-gradient(115deg, transparent 0 56%, rgba(90,43,34,.22) 75%, transparent 100%); }
+.theatre-notice { border: 1px solid rgba(244,185,66,.32); border-left: 3px solid #f4b942; background: rgba(244,185,66,.055); }
+.brand-mark { height: 40px; width: 40px; object-fit: contain; }
+.ticket-perforation { position: relative; }
+.ticket-perforation::before, .ticket-perforation::after { content: ''; position: absolute; top: -6px; width: 10px; height: 10px; border-radius: 999px; background: #08090b; }
+.ticket-perforation::before { left: -31px; } .ticket-perforation::after { right: -31px; }
+.ticket-card::before, .ticket-card::after { content: ''; position: absolute; top: 47%; width: 18px; height: 18px; border-radius: 999px; background: #08090b; }
+.ticket-card::before { left: -10px; } .ticket-card::after { right: -10px; }
+@media (prefers-reduced-motion: no-preference) { .seat { will-change: transform; } }
