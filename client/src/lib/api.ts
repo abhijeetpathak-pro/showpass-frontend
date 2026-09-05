@@ -1,6 +1,6 @@
 // Velvet Marquee style reminder: keep operational copy calm, precise, and tactile.
 // Isko change karein:
-export const API_BASE_URL = "https://showpass-backend-4x8p.onrender.com/api/shows";
+export const API_BASE_URL = "https://showpass-backend-4x8p.onrender.com";
 
 export async function apiFetch<T>(path: string, options?: RequestInit): Promise<T> {
   const response = await fetch(`${API_BASE_URL}${path}`, {
